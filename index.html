@@ -80,9 +80,9 @@ function renderInventory(){document.getElementById('inventoryItems').innerHTML=s
 function sellItem(uid){let i=state.inventory.findIndex(x=>String(x.uid)===String(uid));if(i<0)return;let it=state.inventory.splice(i,1)[0];state.balance+=it.value;state.sold++;save();toast('Продано за '+money(it.value)+' UC')}
 function renderUpgrade(){
   const source=document.getElementById('upgradeItems');
-  source.innerHTML=state.inventory.length?state.inventory.map(it=>'<button class="pick-item '+(selectedItem&&String(selectedItem.uid)===String(it.uid)?'selected':'')+'" onclick="selectUpgrade(\\''+it.uid+'\\')"><img src="'+it.img+'"><b>'+it.name+'</b><small>'+money(it.value)+' UC</small></button>').join(''):'<div class="empty" style="width:100%;padding:20px">Открой кейс, чтобы получить предмет</div>';
+  source.innerHTML=state.inventory.length?state.inventory.map(it=>`<button class="pick-item ${selectedItem&&String(selectedItem.uid)===String(it.uid)?'selected':''}" onclick="selectUpgrade('${it.uid}')"><img src="${it.img}"><b>${it.name}</b><small>${money(it.value)} UC</small></button>`).join(''):'<div class="empty" style="width:100%;padding:20px">Открой кейс, чтобы получить предмет</div>';
   const targets=items.filter(it=>!selectedItem||it.value>selectedItem.value).sort((a,b)=>a.value-b.value);
-  document.getElementById('targetItems').innerHTML=targets.map((it,i)=>'<button class="pick-item '+(selectedTarget&&selectedTarget.name===it.name?'selected':'')+'" onclick="selectTarget(\\''+it.name.replace(/'/g,"\\\\'")+'\\')"><img src="'+it.img+'"><b>'+it.name+'</b><small>'+money(it.value)+' UC</small></button>').join('');
+  document.getElementById('targetItems').innerHTML=targets.map(it=>`<button class="pick-item ${selectedTarget&&selectedTarget.name===it.name?'selected':''}" onclick="selectTarget('${it.name}')"><img src="${it.img}"><b>${it.name}</b><small>${money(it.value)} UC</small></button>`).join('');
   if(selectedItem&&!state.inventory.some(x=>String(x.uid)===String(selectedItem.uid)))selectedItem=null;
   updateSlots();
 }
