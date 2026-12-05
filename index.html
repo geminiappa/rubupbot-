@@ -83,7 +83,6 @@ function renderUpgrade(){
   source.innerHTML=state.inventory.length?state.inventory.map(it=>'<button class="pick-item '+(selectedItem&&String(selectedItem.uid)===String(it.uid)?'selected':'')+'" onclick="selectUpgrade(\\''+it.uid+'\\')"><img src="'+it.img+'"><b>'+it.name+'</b><small>'+money(it.value)+' UC</small></button>').join(''):'<div class="empty" style="width:100%;padding:20px">Открой кейс, чтобы получить предмет</div>';
   const targets=items.filter(it=>!selectedItem||it.value>selectedItem.value).sort((a,b)=>a.value-b.value);
   document.getElementById('targetItems').innerHTML=targets.map((it,i)=>'<button class="pick-item '+(selectedTarget&&selectedTarget.name===it.name?'selected':'')+'" onclick="selectTarget(\\''+it.name.replace(/'/g,"\\\\'")+'\\')"><img src="'+it.img+'"><b>'+it.name+'</b><small>'+money(it.value)+' UC</small></button>').join('');
-  document.getElementById('upgradeCount').textContent=state.inventory.length+' предметов';
   if(selectedItem&&!state.inventory.some(x=>String(x.uid)===String(selectedItem.uid)))selectedItem=null;
   updateSlots();
 }
